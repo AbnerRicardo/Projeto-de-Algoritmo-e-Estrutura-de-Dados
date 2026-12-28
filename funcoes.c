@@ -14,7 +14,6 @@ struct elemento{
     Cor cor;
     struct elemento *prox;
 
-
 };
 
 
@@ -33,46 +32,53 @@ Tabuleiro * Criar(int t){
 
     Tabuleiro *p;
     int i, j, save, save1, save2;
-
+    //criando vetor de linhas do tabuleireio
     p = (Tabuleiro *)malloc(sizeof(Tabuleiro)*t);
     if(p != NULL){
+        //alocando as colunas
         for(i=0; i<t; i++){
             p[i] = (Descritor **)malloc(sizeof(Descritor *)*t);
+            //se der erro na criaação da linha:
             if(p[i] == NULL){
                 printf("\nErro ao alocar linha");
                 save = i;
+                //vai liberando até a linha que deu erro.
                 for(i=0; i<save; i++){
                     free(p[i]);
                 }
                 free(p);
                 return NULL;
             }
+            //se não deu erro, segue normalmente.
 
         }
-
+        //alocando cada casa do tabuleiro:
         for(i=0; i<t; i++){
             for(j=0; j<t; j++){
+               //alocando no formato do descritor, que vai conter o topo das pilhas.
                p[i][j] = (Descritor *)malloc(sizeof(Descritor));
+               //se deu erro na alocação do descritor:
                if(p[i][j] == NULL){
                     printf("\nERRO ao inicializar Descritor da casa");
-
+                    //salvo a linha e coluna que deu erro(para ir liberando).
                     save1 = i;
                     save2 = j;
 
+                    //libero até a linha anterior da que deu o erro.
                     for(i=0; i<save1; i++){
                         for(j=0; j<t; j++){
                             free(p[i][j]);
                         }
                     }
-
+                    //agora, libero a linha que deu erro até uma casa antes da casa que deu erro, pois a que deu erro já é null
                     for(j=0; j<save2; j++){
                         free(p[save1][j]);
                     }
-
+                    //libera o vetor de colunas de cada linha
                     for(i=0; i<t; i++){
                         free(p[i]);
                     }
-
+                    //libero o tabuleiro
                     free(p);
 
 
@@ -80,17 +86,19 @@ Tabuleiro * Criar(int t){
                }
             }
         }
-
+        //se não der nenhum erro, inicializo cada casa:
         for(i=0; i<t; i++){
             for(j=0; j<t; j++){
                p[i][j]->qtd = 0;
                p[i][j]->topo = NULL;
                p[i][j]->val = 1;
+               //zero quantidade, nenhum elemento no topo, val significa sua validade, se é uma casa jogável ou não.
             }
         }
+        //devolvo o tabuleiro se der tudo certo
         return p;
     }
-
+    //se deu erro, devolvo NULL
     printf("\nErro ao criar tabuleiro!");
     return NULL;
 
