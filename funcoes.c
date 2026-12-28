@@ -57,17 +57,20 @@ void liberar(Pilha ***matriz, int tam) {
 	for(int i = 0; i < tam; i++) {
 		if(matriz[i] != NULL) {
 			for(int j = 0; j < tam; j++) {
-				if(matriz[i][j] != NULL) {
-					while(matriz[i][j]->topo != NULL) {
-						Elemento* aux = matriz[i][j]->topo;
-						matriz[i][j]->topo = matriz[i][j]->topo->prox;
-						free(aux);
-					}
-					free(matriz[i][j]);
-				}
+				liberarPilha(matriz[i][j]);
+				free(matriz[i][j]);
 			}
 			free(matriz[i]);
 		}
 	}
 	free(matriz);
+};
+
+void liberarPilha(Pilha *pilha) {
+	if(pilha == NULL) return;
+	while(pilha->topo != NULL) {
+		Elemento* aux = pilha->topo;
+		pilha->topo = pilha->topo->prox;
+		free(aux);
+	}
 };
