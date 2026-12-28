@@ -17,7 +17,7 @@ Pilha ***criar(int tam) {
 	if(matriz != NULL) {
 //----------------------------------------------------------------------------//
 		for(int i = 0; i < tam; i++) {
-			matriz[i] = NULL; //Inicializa como null pq se alguma alocacao falhar e a funcao liberar() for chamada, ocorrera um erro. EX: matriz[2] falhou ent = NULL, mas o tamanho mandado para o liberar foi 4, entao matriz[3] != NULL;
+			matriz[i] = NULL;
 		}
 		for(int i = 0; i < tam; i++) {
 			matriz[i] = (Pilha**)malloc(tam*sizeof(Pilha*));
@@ -26,7 +26,7 @@ Pilha ***criar(int tam) {
 		for(int i = 0; i < tam; i++) {
 			if(matriz[i] != NULL) {
 				for(int j = 0; j < tam; j++) {
-					matriz[i][j] = NULL; //Mesma situacao, inicializacao de todas as celulas da matriz para previnir erros na funcao liberar em caso de falha de alocacao
+					matriz[i][j] = NULL;
 				}
 			}
 		}
