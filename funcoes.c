@@ -235,25 +235,32 @@ int empilhamentoValido(char *casa1, char *casa2, Pilha ***matriz, int tam) {
 		if((aux1[0]-1) == aux2[0] && aux1[1] == aux2[1]) {int aux1_1, aux1_2, aux2_1, aux2_2; aux1_1 = aux1[0]; aux1_2 = aux1[1]; aux2_1 = aux2[0]; aux2_2 = aux2[1]; free(aux1); free(aux2); return empilhar(matriz[aux1_1][aux1_2], matriz[aux2_1][aux2_2]);}
 	};
 	if(0 <= (aux1[0]+1) && tam > (aux1[0]+1) && 0 <= aux1[1] && tam > aux1[1]) { //Baixo
-		if((aux1[0]+1) == aux2[0] && aux1[1] == aux2[1]) {int aux1_1, aux1_2, aux2_1, aux2_2; aux1_1 = aux1[0]; aux1_2 = aux1[1]; aux2_1 = aux2[0]; aux2_2 = aux2[1]; free(aux1); free(aux2); return empilhar(matriz[aux1_1][aux1_2], matriz[aux2_1][aux2_2]);}
+		if((aux1[0]+1) == aux2[0] && aux1[1] == aux2[1]) {int aux1_1, aux1_2, aux2_1, aux2_2; aux1_1 = aux1[0]; aux1_2 = aux1[1];
+		aux2_1 = aux2[0]; aux2_2 = aux2[1]; free(aux1); free(aux2); return empilhar(matriz[aux1_1][aux1_2], matriz[aux2_1][aux2_2]);}
 	};
 	if(0 <= aux1[0] && tam > aux1[0] && 0 <= (aux1[1]-1) && tam > (aux1[1]-1)) { //Esquerda
-		if(aux1[0] == aux2[0] && (aux1[1]-1) == aux2[1]) {int aux1_1, aux1_2, aux2_1, aux2_2; aux1_1 = aux1[0]; aux1_2 = aux1[1]; aux2_1 = aux2[0]; aux2_2 = aux2[1]; free(aux1); free(aux2); return empilhar(matriz[aux1_1][aux1_2], matriz[aux2_1][aux2_2]);}
+		if(aux1[0] == aux2[0] && (aux1[1]-1) == aux2[1]) {int aux1_1, aux1_2, aux2_1, aux2_2; aux1_1 = aux1[0]; aux1_2 = aux1[1];
+		aux2_1 = aux2[0]; aux2_2 = aux2[1]; free(aux1); free(aux2); return empilhar(matriz[aux1_1][aux1_2], matriz[aux2_1][aux2_2]);}
 	};
 	if(0 <= aux1[0] && tam > aux1[0] && 0 <= (aux1[1]+1) && tam > (aux1[1]+1)) { //Direita
-		if(aux1[0] == aux2[0] && (aux1[1]+1) == aux2[1]) {int aux1_1, aux1_2, aux2_1, aux2_2; aux1_1 = aux1[0]; aux1_2 = aux1[1]; aux2_1 = aux2[0]; aux2_2 = aux2[1]; free(aux1); free(aux2); return empilhar(matriz[aux1_1][aux1_2], matriz[aux2_1][aux2_2]);}
+		if(aux1[0] == aux2[0] && (aux1[1]-1) == aux2[1]) {int aux1_1, aux1_2, aux2_1, aux2_2; aux1_1 = aux1[0]; aux1_2 = aux1[1];
+		aux2_1 = aux2[0]; aux2_2 = aux2[1]; free(aux1); free(aux2); return empilhar(matriz[aux1_1][aux1_2], matriz[aux2_1][aux2_2]);}
 	};
 	if(0 <= (aux1[0]-1) && tam > (aux1[0]-1) && 0 <= (aux1[1]-1) && tam > (aux1[1]-1)) { //cimaEsq
-		if((aux1[0]-1) == aux2[0] && (aux1[1]-1) == aux2[1]) {int aux1_1, aux1_2, aux2_1, aux2_2; aux1_1 = aux1[0]; aux1_2 = aux1[1]; aux2_1 = aux2[0]; aux2_2 = aux2[1]; free(aux1); free(aux2); return empilhar(matriz[aux1_1][aux1_2], matriz[aux2_1][aux2_2]);}
+		if(aux1[0] == aux2[0] && (aux1[1]-1) == aux2[1]) {int aux1_1, aux1_2, aux2_1, aux2_2; aux1_1 = aux1[0]; aux1_2 = aux1[1];
+		aux2_1 = aux2[0]; aux2_2 = aux2[1]; free(aux1); free(aux2); return empilhar(matriz[aux1_1][aux1_2], matriz[aux2_1][aux2_2]);}
 	};
 	if(0 <= (aux1[0]-1) && tam > (aux1[0]-1) && 0 <= (aux1[1]+1) && tam > (aux1[1]+1)) { //cimaDir
-		if((aux1[0]-1) == aux2[0] && (aux1[1]+1) == aux2[1]) {int aux1_1, aux1_2, aux2_1, aux2_2; aux1_1 = aux1[0]; aux1_2 = aux1[1]; aux2_1 = aux2[0]; aux2_2 = aux2[1]; free(aux1); free(aux2); return empilhar(matriz[aux1_1][aux1_2], matriz[aux2_1][aux2_2]);}
+		if(aux1[0] == aux2[0] && (aux1[1]-1) == aux2[1]) {int aux1_1, aux1_2, aux2_1, aux2_2; aux1_1 = aux1[0]; aux1_2 = aux1[1];
+		aux2_1 = aux2[0]; aux2_2 = aux2[1]; free(aux1); free(aux2); return empilhar(matriz[aux1_1][aux1_2], matriz[aux2_1][aux2_2]);}
 	};
 	if(0 <= (aux1[0]+1) && tam > (aux1[0]+1) && 0 <= (aux1[1]-1) && tam > (aux1[1]-1)) { //baixoDir
-		if((aux1[0]+1) == aux2[0] && (aux1[1]-1) == aux2[1]) {int aux1_1, aux1_2, aux2_1, aux2_2; aux1_1 = aux1[0]; aux1_2 = aux1[1]; aux2_1 = aux2[0]; aux2_2 = aux2[1]; free(aux1); free(aux2); return empilhar(matriz[aux1_1][aux1_2], matriz[aux2_1][aux2_2]);}
+		if(aux1[0] == aux2[0] && (aux1[1]-1) == aux2[1]) {int aux1_1, aux1_2, aux2_1, aux2_2; aux1_1 = aux1[0]; aux1_2 = aux1[1];
+		aux2_1 = aux2[0]; aux2_2 = aux2[1]; free(aux1); free(aux2); return empilhar(matriz[aux1_1][aux1_2], matriz[aux2_1][aux2_2]);}
 	};
 	if(0 <= (aux1[0]+1) && tam > (aux1[0]+1) && 0 <= (aux1[1]+1) && tam > (aux1[1]+1)) { //baixoDir
-		if((aux1[0]+1) == aux2[0] && (aux1[1]+1) == aux2[1]) {int aux1_1, aux1_2, aux2_1, aux2_2; aux1_1 = aux1[0]; aux1_2 = aux1[1]; aux2_1 = aux2[0]; aux2_2 = aux2[1]; free(aux1); free(aux2); return empilhar(matriz[aux1_1][aux1_2], matriz[aux2_1][aux2_2]);}
+		if(aux1[0] == aux2[0] && (aux1[1]-1) == aux2[1]) {int aux1_1, aux1_2, aux2_1, aux2_2; aux1_1 = aux1[0]; aux1_2 = aux1[1];
+		aux2_1 = aux2[0]; aux2_2 = aux2[1]; free(aux1); free(aux2); return empilhar(matriz[aux1_1][aux1_2], matriz[aux2_1][aux2_2]);}
 	};
 	free(aux1);
 	free(aux2);
