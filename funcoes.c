@@ -1,7 +1,14 @@
 #include "header.h"
 
+typedef enum {
+    COR_VERMELHA = 1,
+    COR_AZUL,
+    COR_VERDE,
+    COR_AMARELA
+} Cor;
+
 struct elemento {
-	int i; //teste
+	Cor cor;
 	struct elemento *prox;
 };
 
@@ -10,7 +17,13 @@ typedef struct elemento Elemento;
 struct pilha {
 	Elemento *topo;
 	int qtd;
+	int val;
 };
+
+typedef struct {
+    int linha;
+    int coluna;
+} Coordenada;
 
 Pilha ***criar(int tam) {
 	Pilha ***matriz = (Pilha***)malloc(tam*sizeof(Pilha**));
@@ -35,6 +48,7 @@ Pilha ***criar(int tam) {
 					if(matriz[i][j] != NULL) {
 						matriz[i][j]->qtd = 0;
 						matriz[i][j]->topo = NULL;
+						matriz[i][j]->val = 1;
 					} else {
 						liberar(matriz, tam);
 						printf("Erro na alocação do tabuleiro\n");
@@ -92,6 +106,7 @@ int empilhar(Pilha *p1, Pilha *p2) { //p1 empilha em p2
 				p1->qtd--;
 				p2->qtd++;
 				p1->topo = NULL;
+				p1->val = 0;
 			} else if(aux1->prox == NULL) {
 				aux1->prox = p2->topo;
 				p2->topo = aux1;
@@ -267,3 +282,208 @@ int empilhamentoValido(char *casa1, char *casa2, Pilha ***matriz, int tam) {
 	free(aux2);
 	return 0;
 };
+
+//CODIGO DE ABNER-------------------------------------------------------------------------------------------------------------------------------------------
+
+int Distri_casas(Pilha ***p, int t, int pyr){
+    //contando as casas que são válidaas
+    Coordenada *cord;
+    int i, j, qtdv;
+    //crio um vetor de pior caso, onde todas casas são jogáveis
+    cord = (Coordenada*)malloc(sizeof(Coordenada)*t*t);
+    if(cord == NULL){
+        return 0;
+    }
+    //qtd indica o máximo de casas que vão ser jogadas
+    qtdv = 0;
+    for(i=0; i<t; i++){
+        for(j=0; j<t; j++){
+            //sempre que tiver alguem a mais válido, eu incremento qtd e atribuo a um índice.
+            if(p[i][j]->val == 1){
+                cord[qtdv].linha = i;
+                cord[qtdv].coluna = j;
+                qtdv++;
+            }
+        }
+    }
+    if(qtdv <= 0){
+        printf("Erro na quantidade de elementos validos.");
+        free(cord);
+        return 0;
+    }
+    //agora, vou sorteando as posições e trocando de lugar para gerar aleatoriedade
+    Coordenada aux;
+    for(i = qtdv-1 ; i>0 ; i--){
+        //i + 1 para sortear até a quantidade certa, se for somente i sorteia a quantidade válida - 1
+        j = rand() % (i+1) ;
+        //sorteando algum indice, e trocando de lugar com o atual i
+        aux = cord[i];
+        cord[i] = cord[j];
+        cord[j] = aux;
+    }
+    //se o tabuleiro for realmente divisivel entre os jogadores em questão:
+    if(qtdv % pyr == 0){
+        //aqui vamos atribuir as cores para as peças válidas
+        int p_pyr;
+        p_pyr = qtdv / pyr;
+        for(i=0; i<qtdv; i++){
+            //atribuindo um bloco inteiro de cores para um jogador, depois o outro.
+            Cor cor_atual = (Cor)((i/p_pyr)+1);
+            //iniciando a alocação de elementos
+            Elemento *novo;
+            novo = (Elemento *)malloc(sizeof(Elemento));
+            if (novo == NULL) {
+                printf("\nErro ao alocar Elemento");
+                free(cord);
+                return 0;
+            }
+            //percorrendo o vetor e adicionando os elementos reorganizados juntamente com a cor.
+            int l, c;
+            l = cord[i].linha;
+            c = cord[i].coluna;
+            novo->cor = cor_atual;
+            novo->prox = p[l][c]->topo;
+            p[l][c]->topo = novo;
+            p[l][c]->qtd++;
+        }
+        free(cord);
+        return 1;
+    }else{
+        printf("\nErro");
+        free(cord);
+        return 0;
+
+    }
+}
+
+int caso1(Pilha ***p, int t, int pyr){
+    //liberando os cantos
+    p[t-1][t-1]->val = 0;
+    p[0][0]->val = 0;
+    p[0][t-1]->val = 0;
+    p[t-1][0]->val = 0;
+    return Distri_casas(p,t,pyr);
+}
+
+int caso2(Pilha ***p, int t, int pyr){
+    //4 cantos e meio.
+    int op;
+    p[t-1][t-1]->val = 0;
+    p[0][0]->val = 0;
+    p[0][t-1]->val = 0;
+    p[t-1][0]->val = 0;
+    //meio
+    op = (t/2);
+    p[op][op]->val = 0;
+    return Distri_casas(p,t,pyr);
+}
+
+int caso3(Pilha ***p, int t, int pyr){
+    //4 cantos, meio e diagonais.
+    int op;
+    p[t-1][t-1]->val = 0;
+    p[0][0]->val = 0;
+    p[0][t-1]->val = 0;
+    p[t-1][0]->val = 0;
+    //meio
+    op = t/2;
+    p[op][op]->val = 0;
+    //diagonal de cima esquerda
+    p[op-1][op-1]->val = 0;
+    //diagonal de cima direita
+    p[op-1][op+1]->val = 0;
+    //diagonal de baixo esquerda
+    p[op+1][op-1]->val = 0;
+    //diagonal de baixo direita
+    p[op+1][op+1]->val = 0;
+    return Distri_casas(p,t,pyr);
+}
+
+int caso4(Pilha ***p, int t, int pyr){
+    //caso especial do 6x6 com 3 jogadores.
+    p[t-1][t-1]->val = 0;
+    p[0][0]->val = 0;
+    p[0][t-1]->val = 0;
+    p[t-1][0]->val = 0;
+    //diagonal direita em cima
+    p[1][t-2]->val = 0;
+    //diagonal esquerda em baixo
+    p[t-2][1]->val = 0;
+    return Distri_casas(p,t,pyr);
+}
+
+int Distribuir(Pilha ***p , int t, int pyr){
+    if (t < 5 || t > 10){
+        return 0;
+    }
+    if(p == NULL || pyr <= 0){
+        return 0;
+    }else{
+        int exp;
+        if(t%2 != 0){
+            exp = ((t*t)-4)%pyr;
+            if(exp == 0){
+                return caso1(p,t,pyr);
+            }
+            exp = ((t*t)-5)%pyr;
+            if(exp == 0){
+                return caso2(p,t,pyr);
+            }
+            exp = ((t*t)-9)%pyr;
+            if(exp == 0){
+                return caso3(p,t,pyr);
+            }
+        }else if(t%2 == 0){
+            exp = ((t*t)-4)%pyr;
+            if(exp == 0){
+                return caso1(p,t,pyr);
+            }else{
+                return caso4(p,t,pyr);
+            }
+        }else{
+            return 0;
+        }
+    }
+    return 0;
+}
+
+int Imprimir_tabuleiro(Pilha ***p , int t){
+    if(p == NULL){
+        return 0;
+    }
+    if (t < 5 || t > 10){
+        return 0;
+    }
+    int i, j, k = 1;
+    //rodando pelo tabuleiro
+    printf("\n");
+    for(i=0; i<t; i++){
+    	printf("%d", k);
+        for(j=0; j<t; j++){
+            //verificando se é valido
+            if(p[i][j]->val == 1){
+                //encontrando a cor para print
+                Elemento *aux;
+                aux = p[i][j]->topo;
+                if(aux == NULL){
+                    printf("Topo invalido\n");
+                    return 0;
+                }
+                if(aux->cor == 1 ){
+                    printf("%s[%d]%s", NEGRITO_VERMELHO, p[i][j]->qtd, RESET );
+                }else if(aux->cor == 2){
+                        printf("%s[%d]%s", NEGRITO_CIANO, p[i][j]->qtd, RESET );
+                }else if(aux->cor == 3){
+                        printf("%s[%d]%s", NEGRITO_VERDE, p[i][j]->qtd, RESET );
+                }else if(aux->cor == 4){
+                        printf("%s[%d]%s", NEGRITO_AMARELO, p[i][j]->qtd, RESET );
+                }
+            }else if(p[i][j]->val == 0){
+                printf("[_]");
+            }
+        }
+        k++;
+        printf("\n");
+    }
+    return 1;
+}
