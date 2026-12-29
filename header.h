@@ -18,3 +18,4 @@ Tabuleiro * Criar(int );
 int Liberar(Tabuleiro * , int );
 int LiberarPilha(Descritor * );
 int Distribuir(Tabuleiro * ,int , int );
+int Imprimir_tabuleiro(Tabuleiro * , int );

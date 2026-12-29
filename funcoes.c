@@ -33,6 +33,16 @@ typedef struct {
 typedef struct elemento Elemento;
 
 
+//conhecendo funções auxiliares
+
+caso1(Tabuleiro * , int , int );
+caso2(Tabuleiro * , int , int );
+caso3(Tabuleiro * , int , int );
+caso4(Tabuleiro * , int , int );
+Distri_casas(Tabuleiro * , int , int );
+
+//fim das funções auxiliares
+
 Tabuleiro * Criar(int t){
 
     Tabuleiro *p;
@@ -418,6 +428,62 @@ int Distri_casas(Tabuleiro *p, int t, int pyr){
 
 }
 
+
+int Imprimir_tabuleiro(Tabuleiro *p , int t){
+
+    if(p == NULL){
+        return 0;
+    }
+
+    if (t < 5 || t > 10){
+        return 0;
+    }
+
+    int i, j;
+
+    //rodando pelo tabuleiro
+    printf("\n");
+    for(i=0; i<t; i++){
+        for(j=0; j<t; j++){
+            //verificando se é valido
+            if(p[i][j]->val == 1){
+                //encontrando a cor para print
+                Elemento *aux;
+                aux = p[i][j]->topo;
+                if(aux == NULL){
+
+                    printf("Topo invalido\n");
+                    return 0;
+                }
+
+                if(aux->cor == 1 ){
+                    printf("%s[%d]%s", NEGRITO_VERMELHO, p[i][j]->qtd, RESET );
+
+                }else if(aux->cor == 2){
+                        printf("%s[%d]%s", NEGRITO_CIANO, p[i][j]->qtd, RESET );
+
+                }else if(aux->cor == 3){
+                        printf("%s[%d]%s", NEGRITO_VERDE, p[i][j]->qtd, RESET );
+
+                }else if(aux->cor == 4){
+                        printf("%s[%d]%s", NEGRITO_AMARELO, p[i][j]->qtd, RESET );
+
+                }
+
+            }else if(p[i][j]->val == 0){
+                printf("[_]");
+
+            }
+
+
+        }
+        printf("\n");
+    }
+
+
+    return 1;
+
+}
 
 
 
