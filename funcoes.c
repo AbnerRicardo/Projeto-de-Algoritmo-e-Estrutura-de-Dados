@@ -25,6 +25,11 @@ struct descritor{
 
 };
 
+typedef struct {
+    int linha;
+    int coluna;
+} Coordenada;
+
 typedef struct elemento Elemento;
 
 
@@ -165,6 +170,10 @@ int LiberarPilha(Descritor *d){
 
 int Distribuir(Tabuleiro *p , int t, int pyr){
 
+    if (t < 5 || t > 10){
+        return 0;
+    }
+
     if(p == NULL || pyr <= 0){
         return 0;
 
@@ -175,44 +184,48 @@ int Distribuir(Tabuleiro *p , int t, int pyr){
 
             exp = ((t*t)-4)%pyr;
             if(exp == 0){
-                caso1(p,t);
-                return 1;
+
+                return caso1(p,t,pyr);
 
             }
 
             exp = ((t*t)-5)%pyr;
             if(exp == 0){
-                caso2(p,t);
-                return 1;
+
+                return caso2(p,t,pyr);
             }
 
             exp = ((t*t)-9)%pyr;
             if(exp == 0){
-                caso3(p,t);
-                return 1;
+
+                return caso3(p,t,pyr);
+            }
+
+        }else if(t%2 == 0){
+
+            exp = ((t*t)-4)%pyr;
+            if(exp == 0){
+
+                return caso1(p,t,pyr);
+
+            }else{
+
+                return caso4(p,t,pyr);
             }
 
         }else{
 
-            exp = ((t*t)-4)%pyr;
-            if(exp == 0){
-                caso1(p,t);
-                return 1;
-
-            }else{
-                caso4(p,t);
-                return 1;
-            }
+            return 0;
 
         }
 
     }
 
-    return 1;
+    return 0;
 
 }
 
-int caso1(Tabuleiro *p, int t){
+int caso1(Tabuleiro *p, int t, int pyr){
 
     //liberando os cantos
 
@@ -224,10 +237,11 @@ int caso1(Tabuleiro *p, int t){
 
     p[t-1][0]->val = 0;
 
-    return 1;
+
+    return Distri_casas(p,t,pyr);
 }
 
-int caso2(Tabuleiro *p, int t){
+int caso2(Tabuleiro *p, int t, int pyr){
     //4 cantos e meio.
 
     int op;
@@ -245,10 +259,11 @@ int caso2(Tabuleiro *p, int t){
 
     p[op][op]->val = 0;
 
-    return 1;
+
+    return Distri_casas(p,t,pyr);
 }
 
-int caso3(Tabuleiro *p, int t){
+int caso3(Tabuleiro *p, int t, int pyr){
     //4 cantos, meio e diagonais.
     int op;
 
@@ -280,10 +295,11 @@ int caso3(Tabuleiro *p, int t){
 
     p[op+1][op+1]->val = 0;
 
-    return 1;
+    return Distri_casas(p,t,pyr);
+
 }
 
-int caso4(Tabuleiro *p, int t){
+int caso4(Tabuleiro *p, int t, int pyr){
     //caso especial do 6x6 com 3 jogadores.
 
     p[t-1][t-1]->val = 0;
@@ -300,7 +316,110 @@ int caso4(Tabuleiro *p, int t){
     //diagonal esquerda em baixo
     p[t-2][1]->val = 0;
 
-    return 1;
+    return Distri_casas(p,t,pyr);
+
 }
+
+int Distri_casas(Tabuleiro *p, int t, int pyr){
+    //contando as casas que são válidaas
+    Coordenada *cord;
+    int i, j, qtdv;
+    //crio um vetor de pior caso, onde todas casas são jogáveis
+    cord = (Coordenada*)malloc(sizeof(Coordenada)*t*t);
+    if(cord == NULL){
+        return 0;
+    }
+
+    //qtd indica o máximo de casas que vão ser jogadas
+    qtdv = 0;
+    for(i=0; i<t; i++){
+        for(j=0; j<t; j++){
+            //sempre que tiver alguem a mais válido, eu incremento qtd e atribuo a um índice.
+            if(p[i][j]->val == 1){
+                cord[qtdv].linha = i;
+                cord[qtdv].coluna = j;
+
+                qtdv++;
+            }
+        }
+    }
+
+    if(qtdv <= 0){
+        printf("Erro na quantidade de elementos validos.");
+        free(cord);
+
+        return 0;
+    }
+
+    //agora, vou sorteando as posições e trocando de lugar para gerar aleatoriedade
+
+    Coordenada aux;
+    for(i = qtdv-1 ; i>0 ; i--){
+        //i + 1 para sortear até a quantidade certa, se for somente i sorteia a quantidade válida - 1
+
+        j = rand() % (i+1) ;
+
+        //sorteando algum indice, e trocando de lugar com o atual i
+        aux = cord[i];
+        cord[i] = cord[j];
+        cord[j] = aux;
+    }
+
+
+    //se o tabuleiro for realmente divisivel entre os jogadores em questão:
+    if(qtdv % pyr == 0){
+
+        //aqui vamos atribuir as cores para as peças válidas
+        int p_pyr;
+        p_pyr = qtdv / pyr;
+
+        for(i=0; i<qtdv; i++){
+
+            //atribuindo um bloco inteiro de cores para um jogador, depois o outro.
+            Cor cor_atual = (Cor)((i/p_pyr)+1);
+
+
+            //iniciando a alocação de elementos
+            Elemento *novo;
+            novo = (Elemento *)malloc(sizeof(Elemento));
+
+            if (novo == NULL) {
+                printf("\nErro ao alocar Elemento");
+                free(cord);
+                return 0;
+            }
+            //percorrendo o vetor e adicionando os elementos reorganizados juntamente com a cor.
+            int l, c;
+            l = cord[i].linha;
+            c = cord[i].coluna;
+
+            novo->cor = cor_atual;
+            novo->prox = p[l][c]->topo;
+            p[l][c]->topo = novo;
+            p[l][c]->qtd++;
+
+
+        }
+
+        free(cord);
+        return 1;
+
+
+
+
+
+    }else{
+
+        printf("\nErro");
+        free(cord);
+        return 0;
+
+    }
+
+}
+
+
+
+
 
 

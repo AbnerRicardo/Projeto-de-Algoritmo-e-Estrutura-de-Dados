@@ -1,9 +1,8 @@
-#include <stdio.h>
-#include <stdlib.h>
 
 int main(){
 
-    srand((unsigned int)time(NULL)); // estudar explicação.
+    //utilizado para que toda vez que iniciar o programa, gere numeros diferentes, alimentando com sementes diferentes.
+    srand((unsigned int)time(NULL));
 
     Tabuleiro *tabu;
     int t, pyr;
@@ -18,10 +17,6 @@ int main(){
     scanf("%d", &pyr );
 
     Distribuir(tabu,t,pyr);
-
-
-
-
 
 
     return 0;
