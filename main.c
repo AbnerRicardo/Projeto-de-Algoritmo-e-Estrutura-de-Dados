@@ -1,6 +1,5 @@
 #include <iostream>
 #include "header.h"
-/* run this program using the console pauser or add your own getch, system("pause") or input loop */
 
 int main(int argc, char** argv) {
 	srand((unsigned int)time(NULL));
@@ -23,14 +22,14 @@ int main(int argc, char** argv) {
 	do {
 		Imprimir_tabuleiro(tabu , t);
 		printf("\n");
-		if(jogador == 1) printf("Rodada do jogador %d VERMELHO", jogador);
-		if(jogador == 2) printf("Rodada do jogador %d CIANO", jogador);
-		if(jogador == 3) printf("Rodada do jogador %d VERDE", jogador);
-		if(jogador == 4) printf("Rodada do jogador %d AMARELO", jogador);
+		if(jogador == 1) printf("Rodada do jogador %d %sVERMELHO%s", jogador, NEGRITO_VERMELHO, RESET);
+		if(jogador == 2) printf("Rodada do jogador %d %sCIANO%s", jogador, NEGRITO_CIANO, RESET);
+		if(jogador == 3) printf("Rodada do jogador %d %sVERDE%s", jogador, NEGRITO_VERDE, RESET);
+		if(jogador == 4) printf("Rodada do jogador %d %sAMARELO%s", jogador, NEGRITO_AMARELO, RESET);
 		if(jogadaValida(jogador, tabu, t)) {
 			int check2 = 1;
 			do {
-				if(check2 == 0) printf("\nVoce cometeu algum erro nas insercoes, insira novamente:\n");
+				if(check2 == 0) printf("\nInsira novamente:\n");
 				char casa1[10];
 				char casa2[10];
 				printf("\nInsira uma casa da sua cor para movimentar [EX: 1a/1A]: ");
