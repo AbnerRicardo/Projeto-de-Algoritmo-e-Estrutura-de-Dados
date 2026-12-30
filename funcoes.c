@@ -51,18 +51,18 @@ Pilha ***criar(int tam) {
 						matriz[i][j]->val = 1;
 					} else {
 						liberar(matriz, tam);
-						printf("Erro na alocação do tabuleiro\n");
+						printf("\nErro na alocação do tabuleiro\n");
 						return NULL;
 					}
 				}
 			} else {
 				liberar(matriz, tam);
-				printf("Erro na alocação do tabuleiro\n");
+				printf("\nErro na alocação do tabuleiro\n");
 				return NULL;
 			}
 		}
 	}
-	if(matriz == NULL) printf("Erro na alocação do tabuleiro\n");
+	if(matriz == NULL) printf("\nErro na alocação do tabuleiro\n");
 	return matriz;
 };
 
@@ -90,11 +90,14 @@ void liberarPilha(Pilha *pilha) {
 };
 
 int empilhar(Pilha *p1, Pilha *p2) { //p1 empilha em p2
-	if(p1 == NULL || p1->topo == NULL || p2 == NULL || p2->topo == NULL) {
-		printf("Nao foi possivel empilhar pois uma das casas esta vazia");
+	if(p1 == NULL || p2 == NULL) {
+		printf("\nErro\n");
+		return 0;
+	} else if(p1->topo == NULL || p2->topo == NULL) {
+		printf("\nNao foi possivel empilhar pois uma das casas esta vazia\n");
 		return 0;
 	} else if (p1->qtd < p2->qtd) {
-		printf("Nao foi possivel empilhar pois p1 e menor do que p2");
+		printf("\nNao foi possivel empilhar pois p1 e menor do que p2\n");
 		return 0;
 	} else {
 		Elemento *aux2 = NULL;
@@ -244,8 +247,8 @@ int *traduzPos(char *casa) {
 int empilhamentoValido(char *casa1, char *casa2, Pilha ***matriz, int tam, int jogador) {
 	int* aux1 = traduzPos(casa1);
 	int* aux2 = traduzPos(casa2);
-	if(aux1 == NULL || aux2 == NULL) {printf("Erro\n"); free(aux1); free(aux2); return 0;}
-	if(aux1[0] >= tam ||aux1[1] >= tam || aux2[0] >= tam ||aux2[1] >= tam) {printf("Essa casa nao existe!\n"); free(aux1); free(aux2); return 0;}
+	if(aux1 == NULL || aux2 == NULL) {printf("\nErro\n"); free(aux1); free(aux2); return 0;}
+	if(aux1[0] >= tam ||aux1[1] >= tam || aux2[0] >= tam ||aux2[1] >= tam) {printf("\nEssa casa nao existe!\n"); free(aux1); free(aux2); return 0;}
 	if(matriz[aux1[0]][aux1[1]]->topo != NULL && matriz[aux1[0]][aux1[1]]->topo->cor == jogador) {
 		if(0 <= (aux1[0]-1) && tam > (aux1[0]-1) && 0 <= aux1[1] && tam > aux1[1]) { //Cima
 			if((aux1[0]-1) == aux2[0] && aux1[1] == aux2[1]) {int aux1_1, aux1_2, aux2_1, aux2_2; aux1_1 = aux1[0]; aux1_2 = aux1[1];
@@ -279,7 +282,12 @@ int empilhamentoValido(char *casa1, char *casa2, Pilha ***matriz, int tam, int j
 			if((aux1[0]+1) == aux2[0] && (aux1[1]+1) == aux2[1]) {int aux1_1, aux1_2, aux2_1, aux2_2; aux1_1 = aux1[0]; aux1_2 = aux1[1];
 			aux2_1 = aux2[0]; aux2_2 = aux2[1]; free(aux1); free(aux2); return empilhar(matriz[aux1_1][aux1_2], matriz[aux2_1][aux2_2]);}
 		};
+	} else if(matriz[aux1[0]][aux1[1]]->val != 1) {
+		printf("\nA casa selecionada esta vazia\n");
+	} else {
+		printf("\nA cor selecionada nao e sua\n");
 	}
+	printf("\nA posicao selecionada nao esta do lado/diagonal da sua casa\n");
 	free(aux1);
 	free(aux2);
 	return 0;
@@ -309,7 +317,7 @@ int Distri_casas(Pilha ***p, int t, int pyr){
         }
     }
     if(qtdv <= 0){
-        printf("Erro na quantidade de elementos validos.");
+        printf("\nErro na quantidade de elementos validos.\n");
         free(cord);
         return 0;
     }
@@ -335,7 +343,7 @@ int Distri_casas(Pilha ***p, int t, int pyr){
             Elemento *novo;
             novo = (Elemento *)malloc(sizeof(Elemento));
             if (novo == NULL) {
-                printf("\nErro ao alocar Elemento");
+                printf("\nErro ao alocar Elemento\n");
                 free(cord);
                 return 0;
             }
@@ -351,7 +359,7 @@ int Distri_casas(Pilha ***p, int t, int pyr){
         free(cord);
         return 1;
     }else{
-        printf("\nErro");
+        printf("\nErro\n");
         free(cord);
         return 0;
 
@@ -473,7 +481,7 @@ int Imprimir_tabuleiro(Pilha ***p , int t){
                 Elemento *aux;
                 aux = p[i][j]->topo;
                 if(aux == NULL){
-                    printf("Topo invalido\n");
+                    printf("\nTopo invalido\n");
                     return 0;
                 }
                 if(aux->cor == 1 ){
