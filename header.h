@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <time.h>
+#include <string.h>
 
 
 #define RESET            "\033[0m"
@@ -19,3 +20,9 @@ int Liberar(Tabuleiro * , int );
 int LiberarPilha(Descritor * );
 int Distribuir(Tabuleiro * ,int , int );
 int Imprimir_tabuleiro(Tabuleiro * , int );
+int empilhar(Descritor *, Descritor *);
+int empilhamentoValido(char*, char*, Tabuleiro *, int, int);
+int *traduzPos(char *);
+int FimdeJogo(Tabuleiro *, int , int );
+int jogadaValida(int , Tabuleiro * , int );
+int empilharFim(Tabuleiro *, int , int );
